@@ -1,0 +1,1947 @@
+/* Home hero: viewport height is divided by the native 1.25 body zoom. */
+.home-page .section-hero {
+    height: auto;
+    min-height: 80svh;
+    margin: 0;
+    padding: 0 clamp(20px, 2.8vw, 64px);
+}
+.home-page .section-hero .section-heading {
+    min-height: 80svh;
+    height: auto;
+    width: 100%;
+    margin: 0;
+    padding: 100px 0 calc(100px + 3.2svh);
+    justify-content: center;
+}
+.home-page .section-hero .section-title {
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(29.64px, 3.021vw, 50.16px);
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+.home-page .section-hero .section-title .letters {
+    display: inline;
+}
+
+/* Native underlines follow every text fragment at body zoom 1.25.
+   Inline links must wrap; the legacy absolute pseudo spanned the section. */
+.home-page .section-hero .section-title a.highlighted {
+    position: relative !important;
+    display: inline;
+    text-decoration-line: none;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+    text-decoration-skip-ink: auto;
+}
+
+.home-page .section-hero .section-title a.highlighted::before,
+.home-page .section-hero .section-title a.highlighted::after {
+    content: none;
+    display: none;
+}
+
+.home-page .section-hero .section-title a.highlighted:hover,
+.home-page .section-hero .section-title a.highlighted:focus {
+    text-decoration-line: underline;
+}
+@media (max-width: 600px) {
+    .home-page .section-hero .section-heading {
+        padding-block: 88px 52px;
+    }
+    .home-page .section-hero .section-title {
+        font-size: clamp(23.94px, 5.472vw, 31.92px);
+    }
+}
+
+/* Global base scale: magnify text, assets and layout together.
+ * Use native zoom only: combining it with -moz-transform double-scales
+ * current Firefox and makes the body a containing block for fixed headers.
+ */
+body {
+    zoom: 1.25;
+}
+
+/* site-cloner:normalized */
+@media (min-width: 2000px) {
+    .home-page .section-our-approach .tab-content {
+        line-height: 2vw !important;
+    }
+}
+.about-project-list {
+    margin-top: 10%;
+}
+.about-project-list .item-description p {
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.section-portfolio .works-list .card-image img {
+    opacity: 1 !important;
+}
+/* Language Switcher Styles — Студия Грань */
+.gran-lang-item {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    align-items: center;
+}
+.gran-lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.06);
+    padding: 3px 10px;
+    border-radius: 20px;
+    transition: background 0.25s ease;
+    user-select: none;
+}
+.header.inverse .gran-lang-switch,
+.bg-dark .gran-lang-switch {
+    background: rgba(255, 255, 255, 0.15);
+}
+.gran-lang-btn {
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+    padding: 2px 5px !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    color: #777 !important;
+    transition: color 0.2s ease, opacity 0.2s ease;
+    line-height: 1 !important;
+    outline: none !important;
+}
+.header:not(.inverse) .gran-lang-btn:hover {
+    color: #111 !important;
+}
+.header:not(.inverse) .gran-lang-btn.active {
+    color: #000 !important;
+    font-weight: 700 !important;
+}
+.header.inverse .gran-lang-btn,
+.bg-dark .gran-lang-btn {
+    color: #bbb !important;
+}
+.header.inverse .gran-lang-btn:hover,
+.bg-dark .gran-lang-btn:hover {
+    color: #fff !important;
+}
+.header.inverse .gran-lang-btn.active,
+.bg-dark .gran-lang-btn.active {
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+.gran-lang-sep {
+    color: #999;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+.header.inverse .gran-lang-sep,
+.bg-dark .gran-lang-sep {
+    color: #666;
+}
+@media (max-width: 991px) {
+    .header .nav-list .gran-lang-item {
+        margin-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+    .gran-lang-switch {
+        padding: 6px 16px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 30px;
+    }
+    .gran-lang-btn {
+        font-size: 1.3rem !important;
+        color: #aaa !important;
+    }
+    .gran-lang-btn.active {
+        color: #fff !important;
+    }
+    .gran-lang-sep {
+        font-size: 1.1rem;
+        color: #777;
+    }
+}
+
+
+/* ========================================================
+   БРЕНДИНГ «ГРАНЬ» (ВЕКТОРНЫЙ ГИРОСКОП С SVG)
+   ======================================================== */
+.section-hero .section-title .highlighted,
+.letters.highlighted {
+    color: #0D9488 !important;
+}
+
+/* Общий контейнер ссылки-логотипа */
+.gran-gyro-logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important; /* Минимальный зазор, чтобы текст плотно прислонялся к логотипу */
+    text-decoration: none !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    padding: 4px 0 !important;
+}
+
+/* Контейнер для знака */
+.gran-gyro-box {
+    position: relative !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.gran-gyro-svg {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+}
+
+/* Принудительно задаем центр вращения и одинаковую толщину линий */
+.gran-gyro-outer,
+.gran-gyro-mid,
+.gran-gyro-core {
+    stroke-width: 1.5px !important; /* Строго одинаковые линии 1.5px */
+    transform-origin: center !important;
+}
+
+/* --- ИСХОДНОЕ СОСТОЯНИЕ ЗНАКА --- */
+.gran-gyro-outer {
+    stroke: #d1d5db !important; /* Светло-серый внешний контур */
+    fill: #ffffff !important;
+    transform: rotate(45deg) !important;
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.4s ease, fill 0.4s ease !important;
+}
+
+.gran-gyro-mid {
+    stroke: #14b8a6 !important; /* Бирюзовый контур */
+    fill: transparent !important;
+    transform: rotate(45deg) !important;
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.4s ease !important;
+}
+
+.gran-gyro-core {
+    stroke: #14b8a6 !important; /* Бирюзовый контур */
+    fill: transparent !important;
+    transform: rotate(45deg) !important;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.4s ease !important;
+}
+
+/* --- ХОВЕР-ЭФФЕКТЫ ДЛЯ ЗНАКА --- */
+.gran-gyro-logo:hover .gran-gyro-outer {
+    transform: rotate(225deg) !important; 
+    stroke: #14b8a6 !important;
+}
+
+.gran-gyro-logo:hover .gran-gyro-mid {
+    transform: rotate(-135deg) !important; 
+    stroke: #0d9488 !important; /* Изумрудный */
+}
+
+.gran-gyro-logo:hover .gran-gyro-core {
+    transform: rotate(405deg) scale(1.15) !important; 
+    stroke: #0d9488 !important; /* Изумрудный */
+}
+
+/* --- ТЕКСТ (Основной шрифт сайта Montserrat) --- */
+.gran-gyro-text {
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 26px !important;
+    font-weight: 700 !important; /* Bold */
+    line-height: 1 !important;
+    letter-spacing: 0.05em !important;
+    color: #0b0c10 !important; /* Глубокий смолисто-черный цвет */
+    margin-left: 0 !important;
+    transition: color 0.4s ease !important;
+}
+
+/* При наведении текст плавно принимает изумрудный цвет знака */
+.gran-gyro-logo:hover .gran-gyro-text {
+    color: #0d9488 !important; /* Изумрудный тон */
+}
+
+/* Стилизация для темных разделов (inverse / bg-dark) */
+.header.inverse .gran-gyro-outer,
+.bg-dark .gran-gyro-outer {
+    fill: #090A0F !important;
+    stroke: rgba(255, 255, 255, 0.25) !important;
+}
+
+.header.inverse .gran-gyro-text,
+.bg-dark .gran-gyro-text {
+    color: #FFFFFF !important;
+}
+
+.header.inverse .gran-gyro-logo:hover .gran-gyro-text,
+.bg-dark .gran-gyro-logo:hover .gran-gyro-text {
+    color: #5EEAD4 !important;
+}
+
+/* Compact portfolio footer: nested action wrappers must not double spacing. */
+.section-portfolio .section-body .list-action.all {
+    margin: 0;
+    padding: 20px 0 24px;
+}
+/* Equal breathing room around the home portfolio circle. */
+.home-page .section-portfolio .section-body .list-action.all {
+    margin-top: 48px;
+    padding-top: 0;
+    padding-bottom: 48px;
+}
+
+.section-portfolio .section-body .list-action.all > .list-action {
+    margin: 0;
+    padding: 0;
+}
+.section-portfolio .section-body .btn-load-more {
+    margin: 0;
+}
+.section-portfolio .section-body .works-list > .list-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Кнопка «Смотреть больше»: подпись строго по центру круга,
+   в том числе когда текст переносится на две строки (узкие экраны) */
+.section-portfolio .btn-load-more,
+.list-action .btn-load-more {
+    text-align: center;
+}
+
+.section-portfolio .btn-load-more .btn-label,
+.list-action .btn-load-more .btn-label {
+    display: block;        /* подпись становится блочным элементом — можно центрировать строки */
+    width: 100%;           /* занимает всю ширину круга, поэтому центрируется относительно него */
+    text-align: center;    /* обе строки выравниваются по центру */
+    line-height: 1.15;     /* плотный межстрочный интервал, как в эталоне */
+}
+
+/* ============================================================
+   ЛОГОТИП «ГРАНЬ» В ТЁМНЫХ КОНТЕКСТАХ
+   Тема вешает на .logo filter: invert(1) ради своего чёрного SVG.
+   Для нашего цветного знака инверсия недопустима: бирюзовая обводка
+   #14B8A6 превращается в красную #EB4759 и знак теряется на фоне.
+   Поэтому инверсию отменяем, а светлый вариант задаём явно.
+   ============================================================ */
+.header.inverse .gran-gyro-logo,
+.header.active .gran-gyro-logo,
+.bg-dark .header .gran-gyro-logo,
+.feedback-page .gran-gyro-logo {
+    -webkit-filter: none !important; /* снимаем инверсию темы */
+    filter: none !important;
+}
+
+/* Залитый светлый ромб с тонкими бирюзовыми кольцами — как на референсе */
+.header.inverse .gran-gyro-outer,
+.header.active .gran-gyro-outer,
+.bg-dark .header .gran-gyro-outer,
+.feedback-page .gran-gyro-outer {
+    fill: #F8FBF1 !important;     /* светлое тело знака, чтобы он читался на тёмном */
+    stroke: #14B8A6 !important;   /* бирюзовый контур вместо красного */
+}
+
+.header.inverse .gran-gyro-mid,
+.header.inverse .gran-gyro-core,
+.header.active .gran-gyro-mid,
+.header.active .gran-gyro-core,
+.bg-dark .header .gran-gyro-mid,
+.bg-dark .header .gran-gyro-core,
+.feedback-page .gran-gyro-mid,
+.feedback-page .gran-gyro-core {
+    stroke: #0D9488 !important;   /* внутренние кольца — тёмная бирюза */
+}
+
+/* Подпись «Грань» на тёмном фоне должна быть белой */
+.header.active .gran-gyro-text,
+.feedback-page .gran-gyro-text {
+    color: #FFFFFF !important;
+}
+
+/* Ховер в тёмных контекстах: кольца светлеют, текст остаётся белым */
+.header.active .gran-gyro-logo:hover .gran-gyro-outer,
+.feedback-page .gran-gyro-logo:hover .gran-gyro-outer {
+    stroke: #5EEAD4 !important;
+}
+
+.header.active .gran-gyro-logo:hover .gran-gyro-mid,
+.header.active .gran-gyro-logo:hover .gran-gyro-core,
+.feedback-page .gran-gyro-logo:hover .gran-gyro-mid,
+.feedback-page .gran-gyro-logo:hover .gran-gyro-core {
+    stroke: #5EEAD4 !important;
+}
+
+.header.active .gran-gyro-logo:hover .gran-gyro-text,
+.feedback-page .gran-gyro-logo:hover .gran-gyro-text {
+    color: #5EEAD4 !important;
+}
+
+/* ============================================================
+   КНОПКА «НАЧАТЬ ПРОЕКТ» В ОТКРЫТОМ МЕНЮ
+   В состоянии .active подложка .contacts-link белая, а правило
+   .header.inverse .contacts-link .nav-link:hover красило текст в белый —
+   получалась белая надпись на белом фоне. Фиксируем контраст.
+   ============================================================ */
+.header.active .contacts-link .nav-link:hover,
+.header.active .contacts-link.current-menu-item .nav-link:hover {
+    background-color: #FFFFFF !important; /* подложка остаётся белой */
+    color: #141414 !important;            /* текст строго тёмный — читается всегда */
+    border-color: #141414 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   section-passionate: колонка текста больше не сжимается flex-раскладкой.
+   Длинный русский заголовок «Я горю своим делом» шире английского
+   «We are passionate», из-за чего .section-heading (display:flex)
+   поджимал .section-subtitle с 536px до 504px. Абзацы получали лишние
+   строки, секция вырастала на ~76px и блок «Есть задача? Обсудим проект» уезжал вниз.
+   flex-shrink:0 возвращает колонке её законную ширину из calc/max-width.
+   ══════════════════════════════════════════════════════════════════════ */
+/* Keep the infographic in normal flow directly below the portfolio.
+   Override the legacy GSAP inline parallax translation as well. */
+.home-page .section-portfolio {
+    margin-bottom: 0;
+}
+.home-page .section-portfolio + .section-passionate {
+    margin-top: 0;
+    padding-top: 24px;
+}
+.home-page .section-portfolio + .section-passionate > .container {
+    margin-top: 0;
+    padding-top: 0;
+    transform: none !important;
+    will-change: auto;
+}
+
+/* Compact the infographic-to-copy gap at every breakpoint. */
+.home-page .section-passionate .section-image-passionate,
+.home-page .section-passionate #passionate-image {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.home-page .section-passionate #passionate-image > svg {
+    display: block;
+}
+
+.home-page .section-passionate .section-heading {
+    margin-top: 16px;
+    padding-top: 0;
+}
+
+.home-page .section-passionate .section-title,
+.home-page .section-passionate .section-subtitle {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* Both locales retain the same title + three-paragraph wrapper grid. */
+.home-page .section-passionate .passionate-copy-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 3vw, 64px);
+    align-items: start;
+}
+.home-page .section-passionate .passionate-copy-grid > .section-title,
+.home-page .section-passionate .passionate-copy-grid > .section-subtitle {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+.home-page .section-passionate .passionate-copy-grid > .section-title {
+    font-size: clamp(32px, 3vw, 54px);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+@media (max-width: 1024px) {
+    .home-page .section-passionate .passionate-copy-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+    .home-page .section-passionate .passionate-copy-grid > .section-title {
+        font-size: clamp(26px, 4vw, 40px);
+    }
+}
+
+.section-passionate .section-subtitle {
+    flex-shrink: 0; /* запрещаем сжатие колонки текста внутри flex-заголовка */
+}
+
+/* Заголовок не фиксируем: при длинной русской строке он должен переноситься
+   внутри оставшейся ширины, а не выталкивать колонку текста за контейнер */
+.section-passionate .section-title {
+    min-width: 0; /* разрешаем заголовку ужиматься и переноситься по словам */
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Зазор между текстом «Я горю своим делом» и блоком «Есть задача? Обсудим проект».
+   Русская локаль даёт заголовок в две строки и более длинные абзацы —
+   секция выше эталона, круг уезжает вниз. Уменьшаем верхний отступ
+   блока круга с 10rem (160px) до 126px на ширинах, где русский текст
+   занимает больше строк, — зазор совпадает с эталонным.
+   ══════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1280px) and (max-width: 1535px) {
+    .section-magic .section-body {
+        margin-top: 126px; /* было 10rem (160px) — подобрано по пиксельному замеру зазора */
+    }
+}
+
+
+/* Убираем подчёркивание у кнопки «Начать проект»/«Start a project» во всех локалях
+   (полоску рисовал ::before от правила «не последний пункт меню» после добавления переключателя языка) */
+.header .contacts-link .nav-link:before,
+.header .contacts-link .nav-link:hover:before,
+.header .contacts-link .nav-link:focus:before,
+.header-nav .list-item.contacts-link .nav-link:before {
+    content: none;
+    display: none;
+}
+
+.header .contacts-link .nav-link,
+.header .contacts-link .nav-link:hover,
+.header .contacts-link .nav-link:focus {
+    text-decoration: none;
+}
+
+/* Shared header: center only the four links, independently of logo/CTA width.
+   Keep the theme's stacked navigation at its existing mobile breakpoint. */
+@media (min-width: 1025px) {
+    html { overflow-y: scroll; }
+
+    .header.header--centered .header-layout {
+        position: relative;
+        width: 100%;
+        min-height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .header.header--centered .header-left { flex: 0 0 auto; padding-left: 0; }
+    .header.header--centered .header-right { flex: 0 0 auto; margin-left: auto; }
+    .header.header--centered .header-right .menu-wrapper,
+    .header.header--centered .header-nav,
+    .header.header--centered .header-nav .menu-main-container {
+        position: static;
+        width: auto;
+        transform: none;
+    }
+
+    .header.header--centered .header-nav #menu-main {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        flex-wrap: nowrap;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        gap: 28px;
+    }
+
+    .header.header--centered .header-nav .header-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        gap: 24px;
+    }
+
+    .header.header--centered .header-nav #menu-main > .list-item,
+    .header.header--centered .header-nav .header-actions > .list-item {
+        flex: 0 0 auto;
+        width: auto;
+        margin: 0;
+        padding: 0;
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    .header.header--centered .header-nav #menu-main .nav-link {
+        font-size: 16px;
+        font-weight: 500;
+    }
+}
+
+/* CSS zoom does not change media-query viewport widths: retain the
+   compact header spacing through 1200 * 1.25 = 1500 screen pixels. */
+@media (min-width: 1025px) and (max-width: 1500px) {
+    .header.header--centered .container-large { padding-inline: 24px; }
+    .header.header--centered .header-nav #menu-main { gap: 16px; }
+    .header.header--centered .header-nav .header-actions { gap: 12px; }
+    .header.header--centered .header-actions .contacts-link .nav-link { padding-inline: 16px; }
+}
+
+
+/* Страница «О нас»: фото команды убрано, поэтому убираем и большой нижний отступ
+   заголовка, рассчитанный на блок с картинкой — иначе остаётся пустой провал */
+.about-page .section-about .container .section-heading,
+.about-page .section-about .section-heading {
+    padding-bottom: 1.5rem;
+}
+
+.about-page .section-about {
+    padding-bottom: 0;
+}
+
+/* Нижний отступ заголовка задавали несколько медиазапросов — перекрываем их все */
+@media (min-width: 1025px) {
+    .about-page .section-about .container .section-heading {
+        padding: 14px 0 1.5rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-page .section-about .container .section-heading {
+        padding: 14px 0 1.2rem;
+    }
+}
+
+@media (max-width: 1024px) {
+}
+
+/* Подтягиваем круг ещё ближе к изображениям: у галереи был большой нижний отступ 197px */
+.about-page .section-gallery .gallery-list {
+    padding-bottom: 2rem; /* 32px вместо 197px */
+}
+
+@media (max-width: 1024px) {
+    .about-page .section-gallery .gallery-list {
+        padding-bottom: 1.5rem;
+    }
+}
+
+/* «О нас» использует ту же посадку текста в круге, что и главная.
+   У главной правила .section-magic .foreground дают top:34.3%/36.1%,
+   а остальным страницам достаётся 41.4%/45.4% — из-за этого на «О нас»
+   «Есть задача? Обсудим проект / Напишите мне!» стояли на 48px ниже, чем на главной.
+   Только десктоп: на ≤1024px главная сидит на фиксированном top:9rem. */
+@media (min-width: 1025px) {
+}
+
+/* Иллюстрация Developers2040 в блоке «Простота»: пропорция 4:5 как на эталоне,
+   картинка заполняет блок без искажений и без выхода за пределы колонки */
+.section-passionate-about .layout-right .section-image {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 125%; /* 4:5 — та же пропорция, что на референсе */
+    margin-bottom: 0;
+    overflow: hidden;
+}
+
+.section-passionate-about .layout-right .section-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    -o-object-fit: cover;
+    object-fit: cover;
+    object-position: center top; /* верх кадра не обрезаем — головы в кадре */
+}
+
+/* Страница «О нас» без изображений: текст растягиваем на всю ширину страницы,
+   сетку двух колонок отменяем */
+.section-passionate-about .section-layout.about-text-only {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.section-passionate-about .about-text-only .layout-left {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0; /* снимаем колоночный отступ — текст идёт во всю ширину */
+}
+
+/* Отступы контейнера в этой секции срезаем: текст тянется по полотну страницы */
+.section-passionate-about .container {
+    max-width: 100%;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+}
+
+@media (max-width: 1024px) {
+    .section-passionate-about .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .section-passionate-about .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+.section-passionate-about .about-text-only .section-description {
+    width: 100%;
+    max-width: 100%;
+    column-gap: 0;
+}
+
+/* Абзацы — на всю ширину полотна, крупнее и с воздушным интервалом */
+.section-passionate-about .about-text-only .section-description p {
+    width: 100%;
+    max-width: 100%;
+    font-size: 1.6rem;   /* крупная типографика — текст читается на всю ширину */
+    line-height: 1.55;
+    margin: 0 0 3.2rem; /* отбивка между абзацами заметно больше межстрочного */
+}
+
+.section-passionate-about .about-text-only .section-description p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+    .section-passionate-about .about-text-only .section-description p {
+        font-size: 1.3rem;
+        line-height: 1.55;
+    }
+}
+
+@media (max-width: 575px) {
+    .section-passionate-about .about-text-only .section-description p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Заголовок «Простота» ставим на ту же левую линию, что и текст —
+   оба блока идут по полотну страницы с одинаковым отступом */
+.about-page .section-about .container {
+    max-width: 100%;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+}
+
+@media (max-width: 1024px) {
+    .about-page .section-about .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .about-page .section-about .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+/* Убираем провал между заголовком и текстом: у сетки был верхний отступ 180px,
+   рассчитанный на изображение */
+.section-passionate-about .section-layout.about-text-only {
+    padding-top: 1rem;
+}
+
+@media (max-width: 1024px) {
+    .section-passionate-about .section-layout.about-text-only {
+        padding-top: 0.75rem;
+    }
+}
+
+/* У сетки «Простота» остался нижний отступ 210px от прежней картинки —
+   срезаем, чтобы круг «Есть задача? Обсудим проект» шёл сразу за текстом */
+.section-passionate-about .section-layout.about-text-only {
+    padding-bottom: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .section-passionate-about .section-layout.about-text-only {
+        padding-bottom: 1.25rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .section-passionate-about .section-layout.about-text-only {
+        padding-bottom: 1rem;
+    }
+}
+
+/* === Услуги: у каждой карточки появляется обложка-мозаика ===
+   Раньше медиа было только у MVP (видео). Остальные шесть услуг шли
+   голым текстом. Теперь над текстом каждой карточки стоит изображение
+   в той же манере, что карточки на странице «Наши работы». */
+.section-services .card-service.has-image {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+/* Кадр фиксированной пропорции 4:3 — все обложки одинаковой высоты,
+   поэтому колонки мозаики идут ровными рядами вниз */
+.section-services .card-service.has-image .card-image {
+    height: 0;
+    padding-bottom: 75%;
+    margin-bottom: 3.2rem;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    -webkit-transition: -webkit-transform .5s ease-out;
+    transition: transform .5s ease-out;
+}
+
+/* Само изображение абсолютное внутри кадра и обрезается по его границам */
+.section-services .card-service.has-image .card-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    display: block;
+    -webkit-transition: -webkit-transform .5s ease-out;
+    transition: transform .5s ease-out;
+}
+
+/* Наведение: кадр слегка поджимается, картинка подъезжает — как в «Работах» */
+.section-services .card-service.has-image .card-image:hover {
+    -webkit-transform: scale(.95);
+    transform: scale(.95);
+}
+
+.section-services .card-service.has-image .card-image:hover img {
+    -webkit-transform: scale(1.08);
+    transform: scale(1.08);
+}
+
+/* Иконка услуги абсолютная (top:-21px, высота 96px), поэтому тексту нужен
+   верхний отступ, иначе Lottie-глиф садится на заголовок. 5.35rem — ровно
+   столько, сколько занимает иконка плюс воздух до заголовка. */
+.section-services .card-service.has-image .card-content {
+    padding-top: 5.35rem;
+}
+
+/* Каскад колонок («мозаика вниз») уже задаёт JS темы инлайновым translate,
+   поэтому своих margin'ов здесь не добавляем — иначе смещение удвоится */
+.section-services .services-list .list-item {
+    will-change: transform;
+}
+
+/* Планшет: колонки мозаики сходятся в одну и кадр становится почти
+   во всю ширину, поэтому 4:3 даёт слишком высокую обложку — переводим
+   её в 16:9, чтобы карточка не занимала целый экран */
+@media (max-width: 1024px) {
+    .section-services .card-service.has-image .card-image {
+        padding-bottom: 56.25%;
+        margin-bottom: 2.6rem;
+    }
+}
+
+/* Телефон: обложка на всю ширину, пропорция чуть выше для читаемости */
+@media (max-width: 575px) {
+    .section-services .card-service.has-image .card-image {
+        padding-bottom: 70%;
+        margin-bottom: 2.2rem;
+    }
+}
+
+/* ============================================================
+   Блок «Контакты» в футере: пять каналов связи
+   Иконки монохромные (currentColor), подписи крупные
+   ============================================================ */
+
+/* Одиночный блок растягиваем на всю ширину футера */
+.footer .nav-list {
+    justify-content: flex-start;
+}
+.footer .nav-list > .list-item {
+    width: 100%;
+    padding-bottom: 0;
+}
+
+/* Заголовок блока — крупнее остальной мелкой навигации */
+.footer .gran-contacts .nav-title {
+    font-size: clamp(20px, 1.75vw, 30px);
+    font-weight: 700;
+    color: #1f1d1d;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.4rem;
+}
+
+/* Сетка каналов: панорама на десктопе, по два в ряд на телефоне */
+.footer .gran-messengers {
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    justify-content: space-between;
+    gap: 10px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.footer .gran-messengers .list-item {
+    padding: 0;
+    line-height: 1;
+}
+
+/* Ссылка канала: иконка + подпись в одну линию */
+.footer .gran-messenger {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 0;
+    color: #1f1d1d;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+/* Тонкая линия-подчёркивание, выезжает при наведении */
+.footer .gran-messenger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 100%;
+    height: 1px;
+    background-color: #1f1d1d;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+}
+
+/* Единая круглая рамка для всех иконок: выравнивает оптический вес */
+.footer .gran-messenger-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid #1f1d1d;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Сама SVG наследует цвет текста — строго чёрно-белая графика */
+.footer .gran-messenger-svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+    transition: transform 0.3s ease;
+}
+
+/* Оптическая калибровка: залитые логотипы зрительно тяжелее контурных,
+   поэтому внутри одинакового кольца они чуть меньше */
+.footer .gran-messenger[data-net="tg"] .gran-messenger-svg,
+.footer .gran-messenger[data-net="max"] .gran-messenger-svg,
+.footer .gran-messenger[data-net="vk"] .gran-messenger-svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* Оптическая калибровка: залитые логотипы (Telegram, MAX, VK)
+   зрительно тяжелее контурных — уменьшаем их внутри круга */
+.menu-wrapper .gran-messenger-dark .gran-messenger-svg {
+    width: 25px;
+    height: 25px;
+}
+.menu-wrapper .gran-messenger-dark[data-net="tg"] .gran-messenger-svg,
+.menu-wrapper .gran-messenger-dark[data-net="max"] .gran-messenger-svg,
+.menu-wrapper .gran-messenger-dark[data-net="vk"] .gran-messenger-svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* Подпись канала — крупная и читаемая */
+.footer .gran-messenger-label {
+    font-size: clamp(17px, 1.38vw, 24px);
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+/* Наведение и фокус: линия + лёгкий подъём иконки */
+.footer .gran-messenger:hover::after,
+.footer .gran-messenger:focus-visible::after {
+    transform: scaleX(1);
+}
+.footer .gran-messenger:hover .gran-messenger-icon,
+.footer .gran-messenger:focus-visible .gran-messenger-icon {
+    background-color: #1f1d1d;
+    color: #fff;
+}
+.footer .gran-messenger:hover .gran-messenger-svg,
+.footer .gran-messenger:focus-visible .gran-messenger-svg {
+    transform: translateY(-1px);
+}
+.footer .gran-messenger:focus-visible {
+    outline: none;
+}
+
+/* Планшет: три канала в ряд */
+@media (max-width: 1024px) {
+    .footer .gran-messengers {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Телефон: два канала в ряд, крупные подписи */
+@media (max-width: 575px) {
+    .footer .gran-messengers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: flex-start;
+        gap: 4px 20px;
+    }
+    /* Пятый канал занимает всю строку — не остаётся сироты в сетке */
+    .footer .gran-messengers .list-item:last-child {
+        grid-column: 1 / -1;
+    }
+    .footer .gran-messenger {
+        gap: 12px;
+        padding: 12px 0;
+    }
+    .footer .gran-messenger-icon {
+        width: 38px;
+        height: 38px;
+        border-width: 1.2px;
+    }
+    .footer .gran-messenger-svg {
+        width: 20px;
+        height: 20px;
+    }
+    .footer .gran-messenger-label {
+        font-size: 16px;
+    }
+}
+
+/* ============================================================
+   Тот же блок каналов внутри выпадающего меню (тёмный фон)
+   ============================================================ */
+/* На десктопе .menu-wrapper — обычный блок в потоке шапки, а не оверлей,
+   поэтому блок каналов нельзя показывать: он распирал навигацию на две строки.
+   Показ включаем только в мобильном меню (см. медиазапрос ниже). */
+.menu-wrapper .gran-messengers-dark {
+    display: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+.menu-wrapper .gran-messengers-dark .list-item {
+    width: 100%;
+}
+.menu-wrapper .gran-messenger-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 0;
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.25s ease;
+}
+.menu-wrapper .gran-messenger-dark::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    width: 100%;
+    height: 1px;
+    background-color: #fff;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+}
+.menu-wrapper .gran-messenger-dark:hover::after,
+.menu-wrapper .gran-messenger-dark:focus-visible::after {
+    transform: scaleX(1);
+}
+.menu-wrapper .gran-messenger-dark .gran-messenger-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+}
+.menu-wrapper .gran-messenger-dark .gran-messenger-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+}
+.menu-wrapper .gran-messenger-dark .gran-messenger-label {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+@media (max-width: 1024px) {
+    /* В бургер-меню блок каналов снова становится видимым */
+    .menu-wrapper .gran-messengers-dark {
+        display: flex;
+    }
+    .menu-wrapper .gran-messenger-dark .gran-messenger-label {
+        font-size: 20px;
+    }
+}
+
+/* Home portfolio: keep filters and their raised dots inside the dark section. */
+.home-page .section-portfolio {
+    padding-top: 48px;
+    margin-top: 0;
+}
+
+.home-page .section-portfolio .container .section-filter {
+    padding-top: 0;
+    margin-top: 0;
+}
+
+/* Home approach: equal breathing room above and below the content. */
+.home-page .section-our-approach {
+    height: auto;
+    min-height: 0;
+    padding-top: 80px !important;
+    padding-bottom: 80px !important;
+    overflow: visible;
+}
+.home-page .section-our-approach .section-body,
+.home-page .section-our-approach .section-body > .container,
+.home-page .section-our-approach .body-layout {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+.home-page .section-our-approach .body-layout .layout-left {
+    flex-shrink: 0;
+}
+/* Shared proportions for every animation, independent of active tab/locale. */
+.home-page .section-our-approach .section-image > svg,
+.home-page .section-our-approach .section-image > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    /* Remove the Lottie canvas's generous internal whitespace. */
+    transform: scale(1.25) !important;
+    transform-origin: center;
+}
+@media (min-width: 1025px) {
+    .home-page .section-our-approach .container {
+        max-width: none;
+        /* Beat the legacy wide-screen container's 17% !important gutters. */
+        padding-inline: clamp(16px, 1.25vw, 32px) !important;
+    }
+    .home-page .section-passionate > .container {
+        padding-left: 256px !important;
+    }
+    .home-page .section-our-approach .body-layout {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: 100%;
+        min-width: 0;
+        justify-content: center !important;
+        align-items: center !important;
+        overflow: visible !important;
+    }
+    .home-page .section-our-approach .body-layout .layout-left {
+        box-sizing: border-box;
+        padding-right: 35px !important;
+        position: relative;
+        inset: auto;
+        flex: 0 0 40% !important;
+        width: 40% !important;
+        min-width: 0;
+        align-self: auto;
+    }
+    .home-page .section-our-approach .section-image {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 600 / 500;
+        margin: 0;
+        transform: none !important;
+    }
+    .home-page .section-our-approach .section-image > svg,
+    .home-page .section-our-approach .section-image > img {
+        display: block;
+        /* Keep the enlarged canvas inside the viewport, not left of it. */
+        transform-origin: left top;
+    }
+    .home-page .section-our-approach .body-layout .layout-right {
+        box-sizing: border-box;
+        flex: 0 0 55%;
+        width: 55% !important;
+        height: auto !important;
+        min-width: 0 !important;
+        min-height: 480px !important;
+        max-width: 100% !important;
+        margin: 0;
+        margin-top: 0 !important;
+        transform: none;
+        align-self: flex-start !important;
+        align-items: flex-start;
+    }
+    .home-page .section-our-approach .slider-approach {
+        /* Animated words enter from the right; contain their transient offset. */
+        overflow: hidden;
+    }
+    .home-page .section-our-approach .tab-link {
+        font-size: clamp(13px, 1.3vw, 28px) !important;
+        line-height: 1.25;
+    }
+    .home-page .section-our-approach .section-tabs .tabs {
+        display: flex !important;
+        margin-bottom: 32px;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+    }
+    .home-page .section-our-approach .section-tabs .tab-link,
+    .home-page .section-our-approach .section-tabs .tab-link-text {
+        width: auto;
+        max-width: 100%;
+        white-space: nowrap !important;
+        overflow-wrap: normal;
+    }
+    .home-page .section-our-approach .tab-content .description {
+        overflow-wrap: anywhere;
+        font-size: 37.5px !important;
+        line-height: 1.4 !important;
+    }
+}
+/* Center artwork and copy as one composition with a fixed inter-column gap. */
+@media (min-width: 1025px) {
+    .home-page .section-our-approach {
+        display: block;
+    }
+    .home-page .section-our-approach .body-layout {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 80px !important;
+    }
+    .home-page .section-our-approach .body-layout .layout-left {
+        flex: 0 1 38% !important;
+        width: 38% !important;
+        min-width: 0;
+        max-width: none;
+        padding: 0 !important;
+        align-self: center !important;
+    }
+    .home-page .section-our-approach .section-image > svg,
+    .home-page .section-our-approach .section-image > img {
+        transform-origin: left center;
+    }
+    .home-page .section-our-approach .body-layout .layout-right {
+        flex: 0 1 45% !important;
+        width: 45% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        align-self: center !important;
+        transform: none !important;
+        /* Preserve the local type scale; enlarge typography independently. */
+        zoom: 0.5;
+    }
+    .home-page .section-our-approach .section-tabs .tab-link {
+        font-size: clamp(18.9px, 1.89vw, 40.5px) !important;
+        font-weight: 700;
+    }
+    .home-page .section-our-approach .tab-content .description {
+        /* 20% larger, accounting for the right column's existing 0.5 zoom. */
+        font-size: 48px !important;
+        line-height: 1.3 !important;
+    }
+}
+
+/* Native 4:3 showreel, in the same master-grid gutters as the approach. */
+.home-page .section-showreel {
+    /* The approach owns the shared white-space boundary. */
+    padding-block: 0;
+}
+.home-page .section-showreel .container {
+    max-width: none;
+    padding-inline: clamp(16px, 1.25vw, 32px) !important;
+}
+.home-page .showreel-frame {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+.home-page .showreel-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .home-page .section-our-approach .section-tabs .tabs {
+        gap: 0 !important;
+    }
+}
+/* Fluid columns need no horizontal scroll container. */
+@media (min-width: 1025px) {
+    .home-page .section-our-approach .section-body {
+        overflow: visible !important;
+    }
+}
+@media (max-width: 1024px) {
+    .home-page .section-our-approach .section-body {
+        overflow-x: hidden !important;
+    }
+}
+/* Keep the heading outside the animation renderer, in left-column flow. */
+.home-page .section-our-approach .layout-left > .section-heading {
+    display: block;
+    position: static;
+    inset: auto;
+    transform: none;
+    margin: 0 0 8px;
+    padding: 0;
+    min-width: 0;
+}
+.home-page .section-our-approach .layout-left > .section-heading + .section-image {
+    margin: 0;
+}
+.home-page .section-our-approach .layout-left > .section-heading > .section-title {
+    position: static;
+    inset: auto;
+    transform: none;
+    margin-inline: 0 !important;
+    padding: 0 !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+    white-space: normal;
+}
+.home-page .section-our-approach .section-heading {
+    margin-top: 0;
+    margin-bottom: 0;
+    overflow: visible;
+}
+.home-page .section-our-approach .section-title {
+    line-height: 1.2;
+    margin-block: 0 8px;
+    overflow: visible;
+}
+.home-page .section-our-approach .section-body {
+    padding-bottom: 0;
+}
+.home-page .section-our-approach .body-layout {
+    padding-top: 4px;
+}
+.home-page .section-our-approach .body-layout .layout-right {
+    padding-top: 0;
+    padding-bottom: 0 !important;
+}
+@media (max-width: 1024px) {
+    .home-page .section-our-approach .body-layout .layout-right {
+        padding-bottom: clamp(30px, 2vw, 48px) !important;
+    }
+}
+.home-page .section-our-approach .tabs {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: clamp(8px, 0.7vw, 16px);
+}
+.home-page .section-our-approach .section-tabs {
+    min-width: 0;
+    width: 100%;
+}
+.home-page .section-our-approach .tab-link {
+    flex: 0 0 auto;
+    margin-inline: 0;
+    position: relative;
+    padding: 0 0 28px;
+    overflow: visible;
+    white-space: nowrap;
+}
+.home-page .section-our-approach .section-tabs .tab-link,
+.home-page .section-our-approach .section-tabs .tab-link * {
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    transition: color 250ms linear !important;
+}
+.home-page .section-our-approach .section-tabs .tab-link::before,
+.home-page .section-our-approach .section-tabs .tab-link-text::after {
+    content: none !important;
+    display: none !important;
+}
+/* Reserve the dot inside every tab: activation never shifts the row. */
+.home-page .section-our-approach .section-tabs .tab-link::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    border-radius: 50%;
+    background-color: #0d9488;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+}
+.home-page .section-our-approach .section-tabs .tab-link.current::after {
+    opacity: 1;
+}
+/* Keep the invisible bold-width reservation to prevent tab reflow. */
+.home-page .section-our-approach .tab-content .description {
+    line-height: 1.45;
+}
+@media (max-width: 1024px) {
+    .home-page .section-our-approach .tab-content .description {
+        line-height: 1.45;
+    }
+    .home-page .section-our-approach .section-heading {
+        margin-top: 0;
+        margin-bottom: 8px;
+    }
+    .home-page .section-our-approach .body-layout {
+        padding-top: 0;
+    }
+    .home-page .section-our-approach .body-layout .layout-right {
+        padding-top: 8px;
+    }
+    .home-page .section-our-approach .slider-approach {
+        top: 0;
+    }
+    .home-page .section-our-approach .mobile-title {
+        margin-bottom: 8px;
+    }
+}
+@media (max-width: 767px) {
+    .home-page .section-our-approach .tab-content .description {
+        line-height: 1.45;
+    }
+    .home-page .section-our-approach .section-heading {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+    .home-page .section-our-approach .body-layout .layout-right {
+        padding-top: 8px;
+    }
+    .home-page .section-our-approach .section-body {
+        padding-bottom: 0;
+    }
+    .home-page .section-our-approach .mobile-title {
+        margin-bottom: 0.7rem;
+    }
+}
+
+/* Global borderless navigation contract, shared by all six root templates.
+   main.js animates transform and sets inline position:fixed on upward scroll;
+   the base .header selector deliberately covers every present/future modifier.
+   Reset structural surfaces only: preserve control borders, keyboard focus,
+   the close-button artwork and current-menu-item indicators. */
+.header,
+.header.sticky,
+.header.is-pinned,
+.header.header--fixed,
+.header.header-active,
+.header.is-scrolled,
+.header.active,
+.header.inverse,
+.header > .container,
+.header :is(.header-layout, .header-left, .header-right, .menu-wrapper,
+            .header-nav, .menu-main-container, .nav-list, .header-actions) {
+    border: none !important;
+    border-bottom: none !important;
+    outline: none !important;
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+/* Even blur(0) creates a backdrop layer at the moving inverse-header edge. */
+.header {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.header::before,
+.header::after,
+.header > .container::before,
+.header > .container::after,
+.header :is(.header-layout, .header-left, .header-right, .menu-wrapper,
+            .header-nav, .menu-main-container, .nav-list, .header-actions, .logo)::before,
+.header :is(.header-layout, .header-left, .header-right, .menu-wrapper,
+            .header-nav, .menu-main-container, .nav-list, .header-actions, .logo)::after {
+    content: none !important;
+    display: none !important;
+    height: 0 !important;
+    background: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Only section shells: keep card outlines, link underlines and the magic arrow. */
+.about-page section,
+.about-page :is(.section-heading, .section-body, .section-layout),
+.home-page .section-portfolio,
+.home-page .section-portfolio :is(.section-heading, .section-filter, .section-body, .portfolio-grid, .works-list),
+.home-page .pin-spacer:has(> .section-portfolio) {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.about-page :is(hr, .separator, .section-border),
+.home-page .section-portfolio :is(hr, .separator, .section-border) {
+    display: none !important;
+    border: none !important;
+}
+
+.about-page section::before,
+.about-page section::after,
+.about-page .section-heading::before,
+.about-page .section-heading::after,
+.about-page .section-body::before,
+.about-page .section-body::after,
+.home-page .section-portfolio::before,
+.home-page .section-portfolio::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* One opaque canvas; no separately animated background on its structural rows.
+   Current ScrollTriggers only parallax cards; the spacer rule also covers pinning. */
+.home-page .section-portfolio,
+.home-page .pin-spacer:has(> .section-portfolio) {
+    background: #141414 !important;
+}
+.home-page .section-portfolio > .container,
+.home-page .section-portfolio :is(.section-heading, .section-filter, .section-body, .portfolio-grid, .works-list) {
+    background: transparent !important;
+}
+
+/* Submit has a permanently dark header, even without the JS inverse class.
+   Keep this scoped to navigation/branding: the light CTA needs dark text. */
+body.submit-page .header #menu-main .nav-link,
+body.submit-page .header .gran-lang-btn.active,
+body.submit-page .header .gran-lang-btn,
+body.submit-page .header .gran-lang-sep,
+body.submit-page .header .gran-gyro-text,
+body.submit-page .header .btn-toggle-menu {
+    color: #ffffff !important;
+}
+
+body.submit-page .header #menu-main .nav-link:is(:hover, :active, :focus-visible),
+body.submit-page .header .gran-lang-btn:is(:hover, :active, :focus-visible) {
+    color: #ffffff !important;
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+body.submit-page .header #menu-main .nav-link::before {
+    background-color: #ffffff !important;
+}
+
+body.submit-page .header .gran-lang-switch {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+body.submit-page .header :is(#menu-main .nav-link, .gran-lang-btn, .btn-toggle-menu):focus-visible {
+    outline: 2px solid #ffffff !important;
+    outline-offset: 4px;
+}
+
+/* Submit-only contrast: retain a luminous surface, including inverse headers. */
+body.submit-page .feedback-form .btn-feedback:not(:disabled):is(:hover, :active, :focus-visible),
+body.submit-page .feedback-form .input-file .btn:is(:hover, :active, :focus-visible),
+body.submit-page .tag-contact input:is(:hover, :active, :focus-visible, :checked) + .label {
+    background-color: #fff !important;
+    color: #141414 !important;
+    border-color: #fff !important;
+    /* Avoid a low-contrast midpoint when foreground and background swap. */
+    transition: none !important;
+}
+
+/* Shared homepage CTA palette, including templates with a dark page body.
+   Inverse headers and the open mobile menu retain their shared light CTA. */
+body .header.header--centered:not(.inverse):not(.active) .header-actions .contacts-link .nav-link {
+    background-color: #141414 !important;
+    color: #fff !important;
+    border-color: #141414 !important;
+}
+body .header.header--centered:not(.inverse):not(.active) .header-actions .contacts-link .nav-link:hover {
+    background-color: #383838 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+body.submit-page .feedback-form .input-file .btn:is(:hover, :active, :focus-visible)::before {
+    background-color: #fff !important;
+}
+
+/* Text fields keep their dark surface; only their edges highlight. */
+body.submit-page .feedback-form .form-control:is(input[type="text"], input[type="email"], textarea):is(:hover, :focus) {
+    background-color: #141414 !important;
+    color: #fff !important;
+    caret-color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    box-shadow: none !important;
+    transition: border-color .2s ease !important;
+}
+
+body.submit-page .feedback-form .form-row:not(.has-error) .form-control:is(:hover, :focus) {
+    border-color: #fff !important;
+}
+
+body.submit-page .feedback-form .form-control:is(:hover, :focus) + label {
+    color: #adadad;
+    transition: transform .2s ease, font-size .2s ease;
+}
+
+body.submit-page .feedback-form .has-error .form-control:is(:hover, :focus) + label {
+    color: #d24242;
+}
+
+/* Double-tone rings remain visible on both white and dark page sections. */
+body.submit-page .header .contacts-link .nav-link:focus-visible,
+body.submit-page .feedback-form :is(.btn-feedback, .input-file .btn, .form-control):focus-visible,
+body.submit-page .tag-contact input:focus-visible + .label {
+    outline: 2px solid #141414 !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #fff !important;
+}
+
+/* Keyboard focus uses an outer ring, never an inset fill. */
+body.submit-page .feedback-form .form-control:is(input[type="text"], input[type="email"], textarea):focus-visible {
+    box-shadow: 0 0 0 2px #fff !important;
+}
+
+/* Mask the browser's autofill tint with the unchanged dark surface. */
+body.submit-page .feedback-form .form-control:is(input[type="text"], input[type="email"]):-webkit-autofill {
+    -webkit-text-fill-color: #fff !important;
+    box-shadow: 0 0 0 1000px #141414 inset !important;
+}
+
+body.submit-page .feedback-form .form-control:is(input[type="text"], input[type="email"]):-webkit-autofill:focus-visible {
+    box-shadow: 0 0 0 1000px #141414 inset, 0 0 0 2px #fff !important;
+}
+
+/* One shared content edge: no nested list gutters or entrance X offsets. */
+.home-page .section-portfolio > .container,
+.home-page .section-our-approach > .container.portfolio-aligned {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1532px !important;
+    margin-inline: auto;
+    padding-inline: clamp(26px, 5.3vw, 81px) !important;
+}
+@media (min-width: 1920px) {
+    .home-page .section-portfolio > .container,
+    .home-page .section-our-approach > .container.portfolio-aligned {
+        max-width: none !important;
+        padding-inline: 17% !important;
+    }
+}
+.home-page .section-portfolio .section-filter {
+    padding-inline: 0;
+}
+.home-page .section-portfolio .filters-list {
+    margin-inline: 0;
+    padding-inline: 0;
+    transform: none !important;
+}
+.home-page .section-portfolio .filters-list > .list-item:first-child {
+    padding-left: 0;
+}
+.home-page .section-portfolio .filter-link[data-category="all"] {
+    padding-left: 0;
+    flex-direction: row;
+}
+/* Active dots never precede the first letter or change its inline origin. */
+.home-page .section-portfolio .filter-link[data-category="all"]::before {
+    display: none;
+}
+.home-page .section-our-approach .approach-heading {
+    display: block;
+    position: static;
+    margin: 0 0 16px;
+    padding: 8px 0 0;
+    overflow: visible;
+    transform: none;
+}
+.home-page .section-our-approach .approach-heading > .section-title {
+    position: static;
+    margin: 0;
+    padding: 0;
+    line-height: 1.25;
+    transform: none !important;
+    overflow: visible;
+    overflow-wrap: anywhere;
+}
+
+/* Approach controls stay in normal flow; no slide-specific positioning. */
+.home-page .section-our-approach .approach-navigation {
+    display: none;
+}
+@media (max-width: 1024px) {
+    .home-page .section-our-approach .body-layout > div,
+    .home-page .section-our-approach .section-tabs {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .home-page .section-our-approach .section-image {
+        width: min(100%, 648px);
+        height: auto;
+        aspect-ratio: 600 / 500;
+        margin: 16px auto 0;
+        transform: none;
+    }
+    .home-page .section-our-approach .slider-approach {
+        width: 100%;
+        min-width: 0;
+        padding-bottom: 0;
+    }
+    .home-page .section-our-approach .mobile-title {
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+    .home-page .section-our-approach .description {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .home-page .section-our-approach .approach-navigation {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 15px;
+        margin-top: 16px;
+        padding: 6px;
+    }
+    .home-page .section-our-approach .approach-navigation > button {
+        position: static;
+        inset: auto;
+        display: flex;
+        flex: 0 0 56px;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 48px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        transform: none;
+        transition: opacity 150ms ease;
+    }
+    .home-page .section-our-approach .approach-navigation > button::after {
+        width: 41px;
+        height: 26px;
+        background-position: center;
+        background-size: contain;
+    }
+    .home-page .section-our-approach .approach-navigation > button.swiper-button-disabled {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .home-page .section-our-approach .approach-navigation > button:focus-visible {
+        outline: 2px solid #0d9488;
+        outline-offset: 2px;
+    }
+}
+
+/* About entry: replace the legacy main offset plus section padding.
+   Keep clearance for the actual header at the site's body zoom of 1.25. */
+main.about-page {
+    margin-top: 6rem;
+}
+.about-page .section-about {
+    margin-top: 0;
+    padding-top: 0.5rem;
+}
+.about-page .section-about .container .section-heading {
+    padding: 0 0 1rem;
+}
+.about-page .section-about .section-title {
+    margin-bottom: 0.5rem;
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    main.about-page {
+        margin-top: 9.5rem;
+    }
+}
+
+
+
+/* Form fallback contact links (static hosting) */
+.form-fallback{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(0,0,0,.12)}
+.fallback-title{display:block;font-size:.85rem;color:var(--gran-muted,#666);margin-bottom:.75rem}
+.fallback-links{display:flex;flex-wrap:wrap;gap:.6rem}
+.fallback-link{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border:1px solid rgba(0,0,0,.18);border-radius:999px;font-size:.8rem;text-decoration:none;color:inherit;transition:background .2s}
+.fallback-link:hover{background:rgba(0,0,0,.06)}
+@media (max-width:390px){.fallback-links{flex-direction:column}.fallback-link{width:100%;justify-content:center}}
+
+/* Header grid contract: overrides legacy positioning without changing assets. */
+@media (min-width: 1100.01px) {
+  .header.header--centered:has(#header-logo) { zoom: 0.8; width: 100vw; }
+  .header.header--centered:has(#header-logo) .header-layout {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center;
+    column-gap: 24px !important;
+  }
+  .header.header--centered:has(#header-logo) .header-left {
+    grid-column: 1; grid-row: 1; justify-self: start;
+    width: auto; margin: 0; padding: 0;
+  }
+  .header.header--centered:has(#header-logo) :is(.header-right, .menu-wrapper, .header-nav, .menu-main-container) {
+    display: contents !important;
+  }
+  .header.header--centered:has(#header-logo) .header-nav #menu-main {
+    grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important;
+    position: static !important; transform: none !important;
+    display: flex !important; flex-direction: row !important;
+    align-items: center; justify-content: center;
+    gap: 32px !important; white-space: nowrap; flex-wrap: nowrap;
+    width: max-content; margin: 0 !important; padding: 0;
+  }
+  .header.header--centered:has(#header-logo) .header-nav .header-actions {
+    grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important;
+    position: static !important; transform: none !important;
+    display: flex !important; flex-direction: row !important;
+    align-items: center; gap: 16px !important; white-space: nowrap;
+    flex-wrap: nowrap; width: max-content; margin: 0 !important; padding: 0;
+  }
+  .header.header--centered:has(#header-logo) .header-nav :is(#menu-main, .header-actions) > .list-item {
+    width: auto; margin: 0 !important; padding: 0 !important; flex: 0 0 auto;
+  }
+  .header.header--centered:has(#header-logo) .header-nav #menu-main .nav-link {
+    font-size: 16px; line-height: 1.4; padding: 0; color: #141414;
+  }
+  .header.header--centered:has(#header-logo).inverse .header-nav #menu-main .nav-link { color: #fff; }
+  .header.header--centered:has(#header-logo) .header-actions .contacts-link .nav-link {
+    font-size: 16px; height: 50px; padding: 0 18px; margin: 0;
+  }
+  .header.header--centered:has(#header-logo) :is(.btn-toggle-menu, .list-social) { display: none !important; }
+}
+@media (max-width: 1100px) {
+  .header.header--centered:has(#header-logo) .header-layout { display: flex !important; justify-content: space-between; }
+  .header.header--centered:has(#header-logo) .header-left { width: auto; flex: 0 0 auto; padding-left: 0; }
+  .header.header--centered:has(#header-logo) .header-right { flex: 0 0 auto; margin-left: auto; }
+  .header.header--centered:has(#header-logo) .btn-toggle-menu {
+    display: flex !important; align-items: center; justify-content: center;
+    border-radius: 50%; width: 52px; height: 52px; flex: 0 0 auto;
+  }
+  .header.header--centered:has(#header-logo):not(.active) .menu-wrapper { display: none !important; }
+  .header.header--centered:has(#header-logo) .menu-wrapper {
+    position: fixed; inset: 0; width: 100%; height: 100vh;
+    background: #141414; overflow-y: auto; padding: 120px 26px 60px;
+  }
+  .header.header--centered:has(#header-logo) .header-nav :is(#menu-main, .header-actions) {
+    position: static !important; transform: none !important;
+    display: flex; flex-direction: column !important; align-items: flex-start;
+    gap: 24px; width: auto; margin: 0; padding: 0;
+  }
+  .header.header--centered:has(#header-logo) .header-nav { margin-bottom: 32px; }
+  .header.header--centered:has(#header-logo) .header-nav .header-actions { margin-top: 24px; }
+
+  /* One overlay contract; neutralize the legacy 1024px style split. */
+  .header.header--centered:has(#header-logo) .menu-wrapper .nav-link,
+  .header.header--centered:has(#header-logo) .menu-wrapper .gran-messenger-label {
+    font-weight: 400;
+  }
+  .header.header--centered:has(#header-logo) .menu-wrapper .gran-lang-btn {
+    font-weight: 400 !important;
+  }
+  .header.header--centered:has(#header-logo) .header-actions .contacts-link {
+    background: transparent;
+    border-radius: 32px;
+  }
+  .header.header--centered:has(#header-logo) .header-actions .contacts-link .nav-link {
+    border: 1px solid #141414;
+    border-radius: 32px;
+    height: 50px;
+    padding: 0 1.4rem;
+    font-size: 16px;
+  }
+  .header.header--centered:has(#header-logo) .header-nav .list-item:not(.contacts-link) .nav-link::before {
+    content: "";
+    background-color: currentColor;
+  }
+  .header.header--centered:has(#header-logo) .header-nav .list-item:not(.contacts-link) .nav-link:is(:hover, :focus-visible, :active, .nav-link-active)::before,
+  .header.header--centered:has(#header-logo) .header-nav .current-menu-item:not(.contacts-link) .nav-link::before {
+    transform: scaleX(1);
+    visibility: visible;
+  }
+}
+
+/* Three menu groups; the overlay alone owns vertical scrolling. */
+@media (max-width: 1100px) {
+  body.no-scroll .header.header--centered.active {
+    overflow: visible !important;
+  }
+  body .header.header--centered.active .menu-wrapper {
+    display: flex !important;
+    flex-direction: column;
+    gap: 32px;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  body .header.header--centered.active .menu-wrapper :is(.header-nav, .menu-main-container) {
+    display: contents !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body .header.header--centered.active .menu-wrapper :is(#menu-main, .header-actions, .list-social) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto;
+    gap: 16px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body .header.header--centered.active .menu-wrapper :is(#menu-main, .header-actions, .list-social) > :is(.list-item, .list-title) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body .header.header--centered.active .menu-wrapper .list-social {
+    gap: 8px !important;
+  }
+}
