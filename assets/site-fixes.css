@@ -1442,3 +1442,14 @@ body:not(.no-scroll) .wrapper {
   height: auto !important;
   min-height: 100vh !important;
 }
+
+@media (max-width: 1024px) {
+  html body :is(footer,.footer) ul.gran-messengers {
+    grid-template-columns: max-content max-content !important;
+    column-gap: 20px !important;
+    justify-content: start !important;
+  }
+  html body.submit-page :is(footer,.footer) ul.gran-messengers > .list-item:nth-child(odd) {
+    margin-left: -4px !important;
+  }
+}
