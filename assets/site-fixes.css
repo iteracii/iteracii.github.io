@@ -1453,3 +1453,17 @@ body:not(.no-scroll) .wrapper {
     margin-left: -4px !important;
   }
 }
+
+@media (max-width: 1024px) {
+  html body.submit-page :is(footer,.footer) ul.gran-messengers {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+  html body.submit-page :is(footer,.footer) ul.gran-messengers > .list-item,
+  html body.submit-page :is(footer,.footer) ul.gran-messengers > .list-item:nth-child(odd) {
+    width: auto !important;
+    margin: 0 !important;
+  }
+}
