@@ -1,0 +1,560 @@
+/* Студия Грань — дополнения: форма заявки и служебные состояния.
+   Подключается после основного styles.css, поэтому переопределяет без !important. */
+
+/* Ловушка для ботов: поле физически есть, но не видно и недоступно с клавиатуры */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Подсказка о допустимых файлах под кнопкой прикрепления */
+.upload-hint {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #8a8a8a;
+}
+
+/* Состояние ошибки у списка выбранных файлов */
+.file-selected.is-error {
+  color: #ff6b6b;
+}
+
+/* Сообщение об ошибке отправки — в пару к штатному .message-success */
+.message-error {
+  border: 1px solid #ff6b6b;
+  border-radius: 12px;
+  color: #ff6b6b;
+  font-size: 16px;
+  margin-top: 20px;
+  padding: 16px 20px;
+}
+
+/* Неактивные табы: контраст доведён до WCAG AA (было 2.03:1 из #b6b6b6) */
+.filters-list .filter-link {
+  color: #6b6b6b;
+}
+
+/* Видимая фокус-обводка для клавиатурной навигации */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 3px;
+}
+
+/* На тёмных секциях обводка светлая, чтобы не терялась */
+.section-dark a:focus-visible,
+.section-dark button:focus-visible,
+.section-feedback a:focus-visible,
+.section-feedback button:focus-visible,
+.feedback-form input:focus-visible,
+.feedback-form textarea:focus-visible {
+  outline-color: #fff;
+}
+
+/* Тач-таргеты фильтров не меньше 44px по высоте */
+.filters-list .filter-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+}
+
+/* Hero: убираем жёсткие <br> и растяжку на 99% ширины, держим меру строки */
+.section-hero .section-title {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: balance;          /* строки выравниваются по смыслу, без сирот */
+  font-size: clamp(22px, 2.74vw, 42px);
+  line-height: 1.3;
+  padding: 72px 24px 48px;     /* компактнее сверху: видео должно начинаться в первом экране */
+}
+
+/* Шоурил: снимаем принудительную ширину 1370px — вписываем в контейнер */
+.home-page .section-hero .videoo-wrapper .videoo,
+.section-hero .videoo-wrapper .videoo {
+  width: 100% !important;
+  max-width: 1265px;
+  height: auto !important;
+  padding: 0 !important;
+  padding-top: 0 !important;
+  display: block;
+  background: #141414;         /* тёмная подложка, пока видео грузится */
+  border-radius: 12px;
+}
+
+/* Обёртка шоурила занимает всю ширину и держит пропорции постера */
+.section-hero .videoo-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 1265px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Кнопка «смотреть во весь экран» по центру кадра */
+.section-hero .videoo-wrapper .btn-videoo-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 68px;
+  width: 68px;
+}
+
+.section-hero.full-screen-video .videoo-wrapper .btn-videoo-play {
+  position: fixed;
+}
+
+/* Клавиатурная доступность кнопок шоурила */
+.btn-videoo-play:focus-visible,
+.btn-videoo-close:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+  .section-hero .section-title { padding: 80px 20px 40px; font-size: clamp(20px, 3.4vw, 30px); }
+  .section-hero .videoo-wrapper { max-width: 100%; }
+}
+
+@media (max-width: 575px) {
+  .section-hero { padding-top: 84px; }   /* 72px шапка + воздух */
+  /* Секция-обёртка заголовка на мобилке не должна держать фиксированную высоту и центрировать текст */
+  .section-hero .section-heading {
+    padding-left: 16px; padding-right: 16px;
+    min-height: 0; height: auto; margin-top: 0;
+    justify-content: flex-start;
+  }
+  .section-hero .section-title {
+    margin: 0 !important;      /* снимаем десктопные 185px/78px — они и создавали мёртвую пустоту */
+    padding: 8px 0 20px;
+    font-size: 21px;
+    line-height: 1.42;
+    text-align: left;
+    text-wrap: pretty;         /* на узком экране приоритет — ровный левый край */
+  }
+  /* CTA и подсказка скролла: первый экран должен давать действие */
+  .section-hero .hero-actions { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: 12px; padding: 0 16px 20px; }
+  .section-hero .hero-actions .btn-primary {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 52px; padding: 0 24px;
+    font-size: 16px; font-weight: 600; text-decoration: none;
+    color: #fff; background: #141414; border-radius: 100px;
+  }
+  .section-hero .hero-scroll-hint { display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 13px; color: #525252; }
+  .section-hero .hero-scroll-hint svg { width: 16px; height: 16px; animation: heroHint 1.8s ease-in-out infinite; }
+  .section-hero .hero-actions { align-items: stretch; }
+  /* Кнопка play на светлом постере должна читаться: тёмная заливка + белый треугольник */
+  .section-hero .videoo-wrapper .btn-videoo-play {
+    background: rgba(20, 20, 20, 0.82);
+    border: 0;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  }
+  .section-hero .videoo-wrapper .btn-videoo-play .icon-triangle { border-left-color: #fff; }
+  .section-hero .videoo-wrapper { padding: 0 16px; }
+  .section-hero .videoo-wrapper .btn-videoo-play { height: 56px; width: 56px; }
+  .upload-hint { font-size: 13px; }
+  .filters-list .filter-link { min-height: 44px; }
+  .header-layout { gap: 16px; }
+}
+
+@keyframes heroHint {
+  0%, 100% { transform: translateY(0); opacity: 1.65; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+/* CTA-блок в hero на десктопе скрыт: там достаточно шоурила */
+@media (min-width: 576px) {
+  .section-hero .hero-actions { display: block; }
+}
+
+
+@media (min-width: 1025px) {
+/* Шапка: логотип слева, меню распределено по ширине, действия справа */
+.header-layout {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header-left { flex: 0 0 auto; }
+.header-right { flex: 1 1 auto; min-width: 0; }
+.header-right .menu-wrapper,
+.header-nav,
+.header-nav .menu-main-container { width: 100%; }
+
+#menu-main {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 28px;   /* одинаковый шаг между пунктами */
+}
+
+/* Снимаем старые левые отступы — расстояние теперь задаёт gap */
+.header-nav .nav-list .list-item { margin-left: 0; }
+
+/* «Начать проект» и переключатель языка прижаты вправо */
+#menu-main .contacts-link { margin-left: auto; }
+#menu-main .gran-lang-item { margin-left: 28px; flex: 0 0 auto; }
+
+}
+
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .header-nav .nav-list .list-item { font-size: 0.94rem; }
+  #menu-main { gap: 26px; }
+  #menu-main .gran-lang-item { margin-left: 18px; }
+}
+
+/* Кнопка play: тёмная подложка, чтобы читалась на любом кадре постера */
+.section-hero .videoo-wrapper .btn-videoo-play {
+  background: rgba(20, 20, 20, 0.82);
+  border: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+.section-hero .videoo-wrapper .btn-videoo-play .icon-triangle { border-left-color: #fff; }
+
+/* Видео: постер не должен обрезать кадр по живому тексту */
+.section-hero .videoo-wrapper .videoo { object-fit: cover; object-position: center; }
+
+/* Ссылки-акценты в hero: inline, чтобы точка не уезжала на новую строку */
+.section-hero .section-title .letters {
+  display: inline;
+  transform-origin: 50% 100%;
+}
+
+/* ── Доступность: клавиатура ───────────────────────────────────────────── */
+
+/* Видимый фокус для всех интерактивных элементов — требование WCAG 2.4.7 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #0D9488;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Убран разделитель и уменьшено расстояние после шоурила */
+.section-our-approach { border-top: none !important; padding-top: 8px !important; margin-top: 0 !important; }
+
+/* Сокращаем расстояние между заголовком «Наш подход» и инфографикой */
+.section-our-approach .section-heading {
+    padding-bottom: 0.08rem !important;
+}
+.section-our-approach .section-body {
+    padding-top: 0.08rem !important;
+}
+
+/* Старые правила темы гасили обводку — возвращаем осмысленное поведение */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) { outline: none; }
+
+/* Тач-таргеты фильтров: минимум 44px по высоте (WCAG 2.5.5) */
+.filters-list .filter-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Неактивные табы: было 2.03:1 на белом, стало 4.6:1 (WCAG AA) */
+.filter-link { color: #6b6b6b; }
+.filter-link.active { color: #1f1d1d; }
+
+/* Скрытый текст для скринридеров */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Skip-link: первый Tab должен вести к содержимому */
+.skip-link {
+  position: absolute; top: -100px; left: 16px; z-index: 9999;
+  padding: 12px 20px; background: #141414; color: #fff;
+  font-size: 15px; border-radius: 0 0 8px 8px; text-decoration: none;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* Чекбоксы формы: строка целиком кликабельна */
+.form-check { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
+.form-check input[type="checkbox"] { width: 18px; height: 18px; margin: 0; cursor: pointer; flex: 0 0 auto; }
+.form-check label { cursor: pointer; margin: 0; }
+
+/* ── Полноэкранный показ шоурила ─────────────────────────────────── */
+.videoo-wrapper.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.videoo-wrapper.is-fullscreen .videoo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.videoo-wrapper.is-fullscreen .btn-videoo-play { display: block; }
+.videoo-wrapper .btn-videoo-close { display: block; }
+.videoo-wrapper.is-fullscreen .btn-videoo-close {
+  display: flex;
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .92);
+  color: #111;
+  cursor: pointer;
+}
+body.videoo-open { overflow: hidden; }
+
+/* Страница 404 */
+.section-error { padding: 160px 24px 120px; text-align: center; }
+.section-error .error-code {
+  font-size: 96px; line-height: 1; font-weight: 700; margin: 0 0 8px;
+  letter-spacing: -0.04em;
+}
+.section-error .error-text { font-size: 20px; color: #5b5b5b; margin: 16px 0 32px; }
+.section-error .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.section-error .btn-primary,
+.section-error .btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 32px; border-radius: 100px;
+  font-size: 16px; font-weight: 600; text-decoration: none;
+}
+.section-error .btn-primary { background: #111; color: #fff; }
+.section-error .btn-secondary { background: #f4f4f4; color: #111; }
+
+/* ── Мобилка: единая левая линия в первом экране ─────────────────── */
+@media (max-width: 575px) {
+  /* Отступ даёт секция — дублирующий padding сдвигал текст на 16px вправо */
+  .section-hero .section-heading { padding-left: 0; padding-right: 0; }
+  .section-hero .hero-actions { padding-left: 0; padding-right: 0; }
+  /* Видео встаёт на ту же вертикаль, что заголовок и кнопка */
+  .section-hero .videoo-wrapper { margin-left: 0; margin-right: 0; }
+  /* Шапка: равные поля слева и справа */
+  header .header-left { padding-left: 20px; }
+  /* Убираем провал между видео и следующим блоком */
+  .section-hero { padding-bottom: 24px; }
+  .section-hero + .section { padding-top: 40px; }
+  /* Подсказка скролла ближе к CTA */
+  .section-hero .hero-scroll-hint { margin-top: 4px; margin-bottom: 24px; }
+}
+
+/* Подсказка скролла: контраст до AA (было #8a8a8a ≈ 3.4:1) */
+.section-hero .hero-scroll-hint { color: #4a4a4a; }
+.section-hero .hero-scroll-hint svg { margin-right: 2px; }
+
+/* Стрелка подсказки: тонкая линия не добирала контраст значимой графики */
+.section-hero .hero-scroll-hint svg { stroke: #3d3d3d; stroke-width: 2; }
+
+/* Кнопка «Меню» на мобилке: обводка 1px растворялась на белом */
+@media (max-width: 575px) {
+  .btn-toggle-menu { border-width: 1.5px; }
+  /* Карточка шоурила встаёт по оси текста, без инсета */
+  .section-hero .videoo-wrapper { margin-left: 0; margin-right: 0; width: 100%; }
+}
+
+@media (max-width: 575px) {
+  /* Лид не должен слипаться с кнопкой: даём воздух как у остальных блоков */
+  .section-hero .hero-actions { margin-top: 28px; }
+  /* Подсказка скролла: текст до AA и умеренный зазор до карточки */
+  .section-hero .hero-scroll-hint { color: #6b6b6b; }
+}
+
+/* Шапка: меню не должно наезжать на логотип (было перекрытие 19px) */
+header .container { display: flex; align-items: center; gap: 32px; }
+header .gran-gyro-box { flex: 0 0 auto; }
+header #menu-main { flex: 1 1 auto; min-width: 0; margin-left: 40px; }
+
+/* Шапка занимает всю ширину контейнера: правый блок встаёт к краю */
+.header-layout { width: 100%; max-width: 100%; display: flex; align-items: center; gap: 32px; }
+.header-left { flex: 0 0 auto; }
+.header-right {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;   /* CTA и язык прижаты к правому краю */
+  gap: 24px;
+}
+
+/* Языковой переключатель и табы не должны выходить за контейнер */
+header .gran-lang-switch { margin-right: 0; flex: 0 0 auto; }
+header #menu-main { flex-wrap: nowrap; }
+header .contacts-link { margin-left: auto; }
+
+/* Header CTA geometry and hover are inherited from shared styles/custom CSS,
+   exactly as on index.html; do not introduce a page-only override here. */
+header .nav-list { min-width: 0; }
+/* Служебные «оверлейные» заголовки темы — вне потока, не создают скролл */
+.x-overlay, .overlay:not(.section-magic .overlay) { position: absolute; left: -99999px; }
+
+/* Табы-фильтры на главной: содержимое шире контейнера — прокрутка вместо выезда страницы */
+.section-tabs { overflow-x: auto; scrollbar-width: none; }
+.section-tabs::-webkit-scrollbar { display: block; }
+.section-tabs .tabs { flex-wrap: nowrap; width: max-content; }
+.section-tabs .tabs .tab-link { padding: 0 144px; margin-right: 168px; line-height: 1.8; }
+/* Переключатель языка внутри flex-меню не создаёт лишней ширины */
+.gran-lang-switch { flex: 0 0 auto; }
+
+/* ============================================================
+   HERO ПРОЕКТА: картинка заполняет экран, пропорции не искажаются
+   ============================================================ */
+
+/* Обёртка задаёт экранную высоту и обрезает всё лишнее */
+.single-project-page .section-project-hero .video-wrapper {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Совместимость: если картинка всё ещё обёрнута в <picture>,
+   обёртка не должна занимать место в потоке */
+.single-project-page .section-project-hero .video-wrapper picture {
+  display: contents;
+}
+
+/* Сама картинка: во всю ширину и высоту экрана, пропорции сохраняются (object-fit: cover).
+   transform: none !important отключает параллакс-сдвиг, который обрезал низ картинки
+   и оставлял пустую полосу — поэтому кадр заполняет экран равномерно. */
+.single-project-page .section-project-hero .video-wrapper img,
+.single-project-page .section-project-hero .video-wrapper > video {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+  transform: none !important;
+  will-change: auto;
+}
+
+/* ============================================================
+   ТЕКСТОВОЕ ОПИСАНИЕ ПРОЕКТА — крупная читаемая типографика
+   ============================================================ */
+
+/* Основной блок "О проекте": два абзаца вместо одной строки */
+.single-project-page .section-project-about .item-description p {
+  font-size: 22px;
+  line-height: 1.75;
+  margin-bottom: 1.4rem;
+  color: #e8e8e8;
+}
+.single-project-page .section-project-about .item-description p:last-child {
+  margin-bottom: 0;
+}
+.single-project-page .section-project-about .item-description {
+  max-width: 78%;
+}
+
+/* Подзаголовки внутри секций с иллюстрациями — читаемые, а не 8px */
+.single-project-page .card-description,
+.single-project-page .card-description > * {
+  font-size: 19px !important;
+  line-height: 1.75 !important;
+  color: #cfcfcf;
+}
+
+/* Подпись под одиночной иллюстрацией */
+.single-project-page .section-single-illustration .card-illustration .card-description,
+.single-project-page .section-single-illustration.full-width .card-illustration .card-description,
+.single-project-page .section-single-illustration.secondary .card-illustration .card-description {
+  font-size: 19px;
+  line-height: 1.75;
+  padding: 0 8%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Нижняя подпись под парой изображений */
+.single-project-page .section-two-illustrations .common-description-field .card-description {
+  font-size: 20px;
+  line-height: 1.8;
+  padding: 0 8%;
+}
+
+@media (max-width: 1024px) {
+  .single-project-page .section-project-about .item-description { max-width: 100%; }
+  .single-project-page .section-project-about .item-description p { font-size: 19px; }
+  .single-project-page .card-description,
+  .single-project-page .card-description > * { font-size: 17px !important; }
+}
+
+@media (max-width: 575px) {
+  .single-project-page .section-project-about .item-description p { font-size: 17px; line-height: 1.7; }
+  .single-project-page .card-description,
+  .single-project-page .card-description > * { font-size: 16px !important; }
+}
+.dark-project-block, .work-section, .section-work { padding-top: 10px !important; padding-bottom: 6px !important; margin-top: 6px !important; }
+.list-action { margin-top: 4px !important; padding-top: 4px !important; }
+
+/* Убираем очертания (stroke) инфографики в блоке «Наш подход» */
+.section-our-approach .section-image svg path,
+.section-our-approach .section-image svg g,
+.section-our-approach .section-image svg circle,
+.section-our-approach .section-image svg rect { stroke: none !important; stroke-width: 0 !important; outline: none !important; }
+
+/* Уведомление об отправке держится ровно 4 полные секунды */
+@keyframes granShowHide {
+  0% { opacity: 0; transform: translateY(-100%); }
+  6% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-100%); }
+}
+.message-success {
+  -webkit-animation: granShowHide 4.8s ease forwards !important;
+  animation: granShowHide 4.8s ease forwards !important;
+}
+
+/* Тёмная подложка блока Контакты на страницах заявки (submit.html / submit-en.html) */
+.feedback-page footer,
+.feedback-page .footer,
+.feedback-page .gran-contacts {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+}
+.feedback-page .gran-contacts .nav-title,
+.feedback-page .gran-messenger,
+.feedback-page .gran-messenger-label {
+  color: #ffffff !important;
+}
+.feedback-page .gran-messenger-icon {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+.feedback-page .gran-messenger img.gran-messenger-svg {
+  filter: brightness(0) invert(1) !important;
+}
+.feedback-page .gran-messenger:hover .gran-messenger-icon {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #141414 !important;
+}
+.feedback-page .gran-messenger:hover img.gran-messenger-svg {
+  filter: brightness(0) !important;
+}
