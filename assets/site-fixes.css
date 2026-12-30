@@ -1492,3 +1492,11 @@ html body section.section-magic.section .foreground:is(:hover, :focus-visible) .
     width: 225px !important;
   }
 }
+
+/* Show case hero title & subtitle on all single project pages */
+.single-project-page .section-project-hero .section-title,
+.single-project-page .section-project-hero .section-subtitle {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
